@@ -203,6 +203,8 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
 .plate__in { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-4); overflow-x: auto; }
 .plate svg { display: block; width: 100%; height: auto; min-width: 560px; }
 
+.plate__hint { display: none; }
+
 .pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: 64px; }
 .pager__next { text-align: right; }
 .pager__link .wa-card__title { font-size: 16px; line-height: 24px; }
@@ -220,7 +222,10 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   .glance dl { grid-template-columns: minmax(0, 1fr); }
   .pager { grid-template-columns: minmax(0, 1fr); }
   .pager__next { text-align: left; }
+  /* Diagrams keep readable text on a phone, so they scroll sideways; the hint says so. */
   .plate__in { padding: var(--space-2); }
+  .plate svg { min-width: 880px; }
+  .plate__hint { display: inline; }
   .wa-footer { padding: var(--space-6) var(--space-4); }
   .wa-footer__top { grid-template-columns: 1fr 1fr; }
   .wa-footer__top > :first-child { grid-column: 1 / -1; }
@@ -229,7 +234,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
 
 <div class="wrap">
   <header class="wa-header">
-    <a class="wa-header__brand" href="#home">Product leader in life science and healthcare software</a>
+    <a class="wa-header__brand" href="#home">Nicole Weit, PhD, MBA</a>
     <nav class="wa-header__nav" aria-label="Main">
       <a href="#answers" data-nav="answers">How I work</a>
       <a href="#cases" data-nav="cases">Case studies</a>
@@ -244,7 +249,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
         <div class="wa-hero__inner">
           <p class="wa-hero__eyebrow">Product management portfolio</p>
           <h1 class="wa-hero__title">Nicole Weit, PhD, MBA</h1>
-          <p class="wa-hero__lead">I'm a product leader in clinical and life science software with over a decade of experience. My work starts with understanding market dynamics and researching real-life workflows. I turn these insights into requirements, prototypes and roadmaps that a regulated product team can build from and a business can justify. I led the definition, evaluation and launch of a machine-learning gating capability that won an internal Excellence in Innovation Award. I managed people for nine years, including a software product management function I built from scratch.</p>
+          <p class="wa-hero__lead">I'm a product leader in clinical and life science software. What I'm most curious about is how a lab's whole workflow can be improved, not only the feature someone asks for. At Beckman Coulter Life Sciences I owned seventeen releases of a cloud analysis platform, took a machine-learning gating tool from business case to launch, and built a software product management team from scratch. I've spent 8 years in software product roles. I've also managed people for nine years, and it's the part of the work I care most about.</p>
         </div>
       </div>
 
@@ -255,13 +260,13 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   </div>
   <div class="answers">
 <article class="answer">
-  <h3 class="answer__q">How I get senior leadership behind something new</h3>
-  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>We had acquired a cloud platform, but the company's approval process was built for instruments and had never approved an agile SaaS roadmap.</dd></div><div><dt>Action</dt><dd>I built the business case for a three-year roadmap, with customer research, a financial model and an IP review, and took it through IP, R&amp;D, Finance and business-unit leadership.</dd></div><div><dt>Result</dt><dd>The roadmap was approved and funded, and we went from one release in 2020 to six in 2022.</dd></div></dl>
-    <a class="wa-btn wa-btn--text" href="#cs2">Read the case study: Solution definition</a></div>
+  <h3 class="answer__q">How I take an AI capability from idea to launch</h3>
+  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>In flow cytometry, scientists sort cells into populations by hand. It takes time, and results vary between operators.</dd></div><div><dt>Action</dt><dd>I wrote the business case for a machine-learning tool that users train on their own data, owned the requirements and led the validation. I also defined how users review and override the results.</dd></div><div><dt>Result</dt><dd>In the validation study, automatic results didn't differ significantly from manual ones, and variability between operators went down. The tool launched for research use only and won the company's Excellence in Innovation Award.</dd></div></dl>
+    <a class="wa-btn wa-btn--text" href="#cs5">Read the case study: AI product launch</a></div>
 </article>
 <article class="answer">
-  <h3 class="answer__q">How I decide what to build next</h3>
-  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>The roadmap I inherited was built on requests from existing customers. It didn't tell us what the customers who had walked away needed.</dd></div><div><dt>Action</dt><dd>I ran expert interviews and a survey with more than 100 respondents, then compared how important each benefit was with how well existing products already delivered it.</dd></div><div><dt>Result</dt><dd>Most of the benefits we were considering turned out to be cost of entry. We planned the ones that closed the major gaps and kept room for features that would set us apart.</dd></div></dl>
+  <h3 class="answer__q">How I get senior leadership behind something new</h3>
+  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>We had acquired a cloud platform, but the company's approval process was built for instruments and had never approved an agile SaaS roadmap.</dd></div><div><dt>Action</dt><dd>I built the business case for a three-year roadmap, with customer research, a financial model and an IP review, and took it through IP, R&amp;D, Finance and business-unit leadership.</dd></div><div><dt>Result</dt><dd>The roadmap was approved and funded, and we went from one release in 2020 to six in 2022.</dd></div></dl>
     <a class="wa-btn wa-btn--text" href="#cs2">Read the case study: Solution definition</a></div>
 </article>
 <article class="answer">
@@ -270,31 +275,16 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
     <a class="wa-btn wa-btn--text" href="#cs1">Read the case study: Discovery</a></div>
 </article>
 <article class="answer">
-  <h3 class="answer__q">How I take an AI capability from idea to launch</h3>
-  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>In flow cytometry, scientists sort cells into populations by hand. It takes time, and results vary between operators.</dd></div><div><dt>Action</dt><dd>I wrote the business case for a machine-learning tool that users train on their own data, owned the requirements and led the validation. I also defined how users review and override the results.</dd></div><div><dt>Result</dt><dd>In the validation study, automatic results didn't differ significantly from manual ones, and variability between operators went down. The tool launched for research use only and won the company's Excellence in Innovation Award.</dd></div></dl>
-    <a class="wa-btn wa-btn--text" href="#cs4">Read the case study: Business model</a></div>
-</article>
-<article class="answer">
-  <h3 class="answer__q">How I align teams on something complex</h3>
-  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>Several teams were building a clinical platform that didn't exist yet, and people couldn't give useful feedback on a requirements document alone.</dd></div><div><dt>Action</dt><dd>I wrote the high-level requirements and made the system tangible, from wireframes to an interactive prototype of eleven modules that I built with AI coding assistance.</dd></div><div><dt>Result</dt><dd>Customers, stakeholders and development teams worked from one shared picture, and we found requirements gaps while they were still cheap to fix. The platform was still in development when I left.</dd></div></dl>
-    <a class="wa-btn wa-btn--text" href="#cs3">Read the case study: Requirements and prototyping</a></div>
-</article>
-<article class="answer">
   <h3 class="answer__q">How I lead people who don't report to me</h3>
-  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>Three components of that platform were being designed at different sites. A lab could have ended up with three products that looked and behaved differently.</dd></div><div><dt>Action</dt><dd>I led a cross-site group of UX designers in the US and China without formal authority. I ran the group's meetings and aligned our plans with the designers' managers every week.</dd></div><div><dt>Result</dt><dd>The three components shared one design, and one usability guide was adopted across the program.</dd></div></dl>
+  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>Three components of a new clinical platform were being designed at different sites. A lab could have ended up with three products that looked and behaved differently.</dd></div><div><dt>Action</dt><dd>I led a cross-site group of UX designers in the US and China without formal authority. I ran the group's meetings and aligned our plans with the designers' managers every week.</dd></div><div><dt>Result</dt><dd>The three components shared one design, and one usability guide was adopted across the program. The platform was still in development when I left.</dd></div></dl>
     <a class="wa-btn wa-btn--text" href="#cs3">Read the case study: Requirements and prototyping</a></div>
-</article>
-<article class="answer">
-  <h3 class="answer__q">How I approach software pricing</h3>
-  <div class="answer__body"><dl class="sar"><div><dt>Situation</dt><dd>Our cloud platform was licensed per seat, which limited adoption and encouraged customers to share accounts.</dd></div><div><dt>Action</dt><dd>I led a cross-functional redesign with three tiers, each built around the value it delivered to a different use case. We ran a simulation to check that ordering and billing could support it.</dd></div><div><dt>Result</dt><dd>We had a defined pricing model that our systems could support.</dd></div></dl>
-    <a class="wa-btn wa-btn--text" href="#cs4">Read the case study: Business model</a></div>
 </article></div>
 </section>
 
       <section class="block" id="cases" aria-label="Case studies">
         <div class="wa-section-head wide">
           <p class="wa-section-head__eyebrow">Case studies</p>
-          <p class="wa-section-head__intro">The short answers come from these four case studies, which follow the stages of product work. Each one has the full context, the diagrams and what I learned.</p>
+          <p class="wa-section-head__intro">The short answers come from these five case studies. The first four follow the stages of product work, and the fifth follows one product from business case to launch. Each one has the full context, the diagrams and what I learned.</p>
         </div>
         <ol class="case-list">
 <li><a class="case-row" href="#cs1">
@@ -320,38 +310,43 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   <span class="case-row__main"><span class="wa-card__eyebrow">Business model · 2020–2024</span>
     <span class="case-row__title">Running an acquired SaaS business through a change of company priorities</span>
     <span class="wa-card__body">Keeping a software business moving while the company focused on its core.</span></span>
+</a></li>
+<li><a class="case-row" href="#cs5">
+  <span class="case-row__num">5</span>
+  <span class="case-row__main"><span class="wa-card__eyebrow">AI product launch · 2020–2022</span>
+    <span class="case-row__title">Taking a machine-learning gating tool from business case to launch</span>
+    <span class="wa-card__body">A tool that scientists train on their own data, launched for research use only.</span></span>
 </a></li></ol>
       </section>
 
-<!-- examples:start -->
-      <section class="block" id="examples" aria-label="Working examples">
-        <div class="wa-section-head wide">
-          <p class="wa-section-head__eyebrow">Working examples</p>
-          <p class="wa-section-head__intro">Interactive pages I built with AI assistance. All companies, customers, prices and volumes in them are made up. The code is on <a href="https://github.com/NicoleFlow/saas-financial-model">GitHub</a>.</p>
-        </div>
-        <ol class="case-list">
+      
+<section class="block" id="examples" aria-label="Working examples">
+  <div class="wa-section-head wide">
+    <p class="wa-section-head__eyebrow">Working examples</p>
+    <p class="wa-section-head__intro">I built these with AI assistance.</p>
+  </div>
+  <ul class="case-list">
+<li><a class="case-row" href="https://github.com/NicoleFlow/cytometry_workflow">
+  <span class="case-row__main"><span class="wa-card__eyebrow">Cytometry app · in progress, code on GitHub</span>
+    <span class="case-row__title">From flow cytometry files to gated populations in six steps, without code</span>
+    <span class="wa-card__body">Adjusting scales is the part of the analysis that costs me the most effort, so the app suggests them and you correct them by dragging handles on the plots. The README says which decisions were mine and which the AI made.</span></span>
+</a></li>
+<li><a class="case-row" href="pricing-case-study/">
+  <span class="case-row__main"><span class="wa-card__eyebrow">Pricing · worked example</span>
+    <span class="case-row__title">How to design three pricing tiers for three customer segments</span>
+    <span class="wa-card__body">Five steps from customer segments to the price page, using a fictional software business and made-up prices.</span></span>
+</a></li>
 <li><a class="case-row" href="saas-financial-model/simple/">
   <span class="case-row__main"><span class="wa-card__eyebrow">Financial model · simple view</span>
     <span class="case-row__title">A five-year SaaS revenue forecast on one page</span>
-    <span class="wa-card__body">Renewals, new business and existing contracts, with upside and downside cases.</span></span>
+    <span class="wa-card__body">Renewals, new business and existing contracts, with upside and downside cases. All data is made up.</span></span>
 </a></li>
 <li><a class="case-row" href="saas-financial-model/">
   <span class="case-row__main"><span class="wa-card__eyebrow">Financial model · full version</span>
     <span class="case-row__title">The full model, with every assumption editable</span>
-    <span class="wa-card__body">Monthly detail by product and geography, actuals against budget, and the same calculation in R.</span></span>
-</a></li>
-<li><a class="case-row" href="pricing-case-study/">
-  <span class="case-row__main"><span class="wa-card__eyebrow">Pricing · case study</span>
-    <span class="case-row__title">How to design three pricing tiers for three customer segments</span>
-    <span class="wa-card__body">Five steps from customer segments to the price page, using a fictional software business.</span></span>
-</a></li>
-<li><a class="case-row" href="https://github.com/NicoleFlow/saas-financial-model/blob/main/docs/r-tutorial.md">
-  <span class="case-row__main"><span class="wa-card__eyebrow">R · tutorial on GitHub</span>
-    <span class="case-row__title">How the R version of the model works</span>
-    <span class="wa-card__body">A step-by-step walkthrough with exercises, for people who are new to R.</span></span>
-</a></li></ol>
-      </section>
-<!-- examples:end -->
+    <span class="wa-card__body">Monthly detail by product and geography, and actuals against budget. All data is made up.</span></span>
+</a></li></ul>
+</section>
 
       <section class="block" id="credentials" aria-labelledby="creds-title">
         <div class="wa-section-head">
@@ -366,17 +361,18 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   <div class="wa-section-head wide">
     <p class="wa-section-head__eyebrow">Contact</p>
     <h2 class="wa-section-head__title" id="contact-title">Get in touch</h2>
-    <p class="wa-section-head__intro">I'm on an intentional sabbatical right now. If you're designing life science or diagnostic software and want to talk through a workflow, requirements or product problem, I'd be glad to hear from you.</p>
+    <p class="wa-section-head__intro">I'm looking for a senior product role in diagnostics, medical device or life science software, either remote in the US or within commuting distance of Longmont, Colorado. If that's what you're hiring for, or you want to talk through a workflow, requirements or product problem, I'd be glad to hear from you.</p>
   </div>
   <div class="email-row">
-    <span class="email" id="email-text">contact@nicoleweit.com</span>
+    <a class="email" id="email-text" href="mailto:contact@nicoleweit.com">contact@nicoleweit.com</a>
     <button type="button" class="wa-btn wa-btn--primary" id="copy-email" data-email="contact@nicoleweit.com">Copy email</button>
+    <a class="wa-btn wa-btn--secondary" href="https://www.linkedin.com/in/nicole-weit" target="_blank" rel="noopener">LinkedIn</a>
   </div>
 </section>
     </section>
     
 <section class="view case" id="view-cs1" data-view="cs1" hidden>
-  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 1 of 4</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 1 of 5</span></nav>
   <header class="case-head">
     <p class="wa-hero__eyebrow">1 · Discovery</p>
     <h1 class="case-head__title">Mapping flow cytometry workflows in clinical labs</h1>
@@ -440,7 +436,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
 
   <defs><marker id="cs1-engagement-protocol-a" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#717E98"/></marker></defs>
 </svg>
-</div><figcaption>The multi-step customer engagement protocol</figcaption></figure>
+</div><figcaption>The multi-step customer engagement protocol<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <h2>Context and problem</h2>
 <p>Flow cytometry as a method requires highly trained staff and is often performed in specialized laboratories. In a clinical diagnostic context, a specimen arrives, is prepared, gets acquired on an analyzer, gets analyzed in desktop software, and the results are transferred to a laboratory information system. Product plans typically focus on how one product is used in one specific workflow step. To add value with an integrated software ecosystem, the design needed to focus on the outcome rather than the product. Our hypothesis was that laboratories needed to come up with compensating behaviors to build workflows across product boundaries.</p>
 <h2>Approach</h2>
@@ -539,7 +535,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   </g>
   </g>
 </svg>
-</div><figcaption>Annotated lab floor plan with observed pain points</figcaption></figure>
+</div><figcaption>Annotated lab floor plan with observed pain points<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <p>Each site got mapped in two ways: following the individual patient specimen and following the work of each person in the lab. This was summarized as a role swimlane diagram, because the same sample may go through many sets of hands.</p>
 <figure class="plate"><div class="plate__in"><svg role="img" aria-label="Role swimlane across the specimen-to-report process" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
   <rect width="880" height="430" fill="#ffffff"/>
@@ -610,7 +606,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   </g>
   <defs><marker id="cs1-swimlane-b" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#717E98"/></marker></defs>
 </svg>
-</div><figcaption>Role swimlane across the specimen-to-report process</figcaption></figure>
+</div><figcaption>Role swimlane across the specimen-to-report process<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <h2>Findings</h2>
 <p>Real-life observation surfaced things that interviews and surveys had not: how user accounts and quality controls were handled day to day, data retention obligations measured in decades, and analysis workflows that spanned multiple screens.</p>
 <p>To make the findings usable by people who had not been on the visits, I built a jobs-to-be-done matrix mapping distinct lab roles to what each role was actually trying to accomplish and the problem in their way.</p>
@@ -662,7 +658,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
     <text x="686" y="346">Largest single named</text><text x="686" y="361">source of error</text>
   </g>
 </svg>
-</div><figcaption>Jobs-to-be-done matrix across laboratory roles</figcaption></figure>
+</div><figcaption>Jobs-to-be-done matrix across laboratory roles<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <h2>Conclusions</h2>
 <p>I provided ranked design inputs, each traceable to observations made on site, together with three conclusions:</p>
 <ul><li>While each lab is unique, the tasks and patterns are shared across labs.</li><li>Integrating the flow of information from accessioning through to reporting has the potential to materially improve the workflow.</li><li>Taking a structured generative research approach allowed us to be more targeted in follow-up Voice of Customer qualitative and quantitative studies.</li></ul>
@@ -675,7 +671,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   <nav class="pager" aria-label="Case studies"><span></span><a href="#cs2" class="wa-card pager__link pager__next"><p class="wa-card__eyebrow">Next</p><p class="wa-card__title">Building an agile SaaS roadmap in a waterfall organization</p></a></nav>
 </section>
 <section class="view case" id="view-cs2" data-view="cs2" hidden>
-  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 2 of 4</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 2 of 5</span></nav>
   <header class="case-head">
     <p class="wa-hero__eyebrow">2 · Solution definition</p>
     <h1 class="case-head__title">Building an agile SaaS roadmap in a waterfall organization</h1>
@@ -760,7 +756,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
 
   <defs><marker id="cs2-research-design-c" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#717E98"/></marker></defs>
 </svg>
-</div><figcaption>Research design from internal workshops to the investment decision</figcaption></figure>
+</div><figcaption>Research design from internal workshops to the investment decision<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <h2>Context and problem</h2>
 <p>After the acquisition, the platform's commercial performance did not meet expectations. The root causes identified were feature gaps compared to competing solutions and a lack of strong differentiation. While the platform's roots were academic, its users were split between biopharma and academic research, and the requests coming through support were a poor guide as they showed what existing users wanted next, not what potential customers who had evaluated the software and walked away had needed.</p>
 <p>The roadmap I inherited had a similar problem. It was built from what existing customers asked for, and it carried over the commercial approach of the company we had acquired: concentrate on a small number of large accounts with a small sales team. To meet commercial expectations, we needed to sell through our established commercial channels — and with little overlap between those existing accounts and the rest of the portfolio, the segment sat outside our commercial priorities. The inherited roadmap therefore depended on a go-to-market motion we were unlikely to be able to scale globally.</p>
@@ -822,7 +818,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   </g>
   <text x="0" y="454" font-size="10" fill="#717E98">Illustrative reconstruction. Benefit labels generalized; competitor positions and pricing removed.</text>
 </svg>
-</div><figcaption>Opportunity map: importance against how well the market is already served</figcaption></figure>
+</div><figcaption>Opportunity map: importance against how well the market is already served<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <p>Alongside this I led the competitive analysis and supported the intellectual-property work: segmentation and price-performance benchmarking against both instrument vendors and software-only competitors, and an IP landscape review which found the landscape sparse enough that trade secrets plus a small number of targeted filings was a better strategy than broad patenting.</p>
 <h2>Findings</h2>
 <p>The most useful finding was structural: the benefits we considered for our roadmap were mostly cost-of-entry items. They were important, and competitors already did them well, but delivering all of them would have consumed the whole roadmap period without providing much differentiation.</p>
@@ -879,7 +875,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   </g>
   <defs><marker id="cs2-roadmap-horizons-d" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#717E98"/></marker></defs>
 </svg>
-</div><figcaption>Three-horizon roadmap linking problems, features and enabling technology</figcaption></figure>
+</div><figcaption>Three-horizon roadmap linking problems, features and enabling technology<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <p>I took it through the gate process as a full business case: prioritized product concepts, price-performance positioning, the three-year release roadmap, the IP landscape and strategy, a risk register, staffing against planned accomplishments, and a five-year financial model comparing investment against doing nothing. It won approvals from IP, R&amp;D, Finance and business-unit leadership.</p>
 <h2>Outcome</h2>
 <p>The roadmap was funded and delivered. Across the period I owned seventeen releases of the platform, and the release train went from one release in 2020 to six in 2022.</p>
@@ -891,7 +887,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   <nav class="pager" aria-label="Case studies"><a href="#cs1" class="wa-card pager__link"><p class="wa-card__eyebrow">Previous</p><p class="wa-card__title">Mapping flow cytometry workflows in clinical labs</p></a><a href="#cs3" class="wa-card pager__link pager__next"><p class="wa-card__eyebrow">Next</p><p class="wa-card__title">Prototyping a clinical platform to get early user feedback</p></a></nav>
 </section>
 <section class="view case" id="view-cs3" data-view="cs3" hidden>
-  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 3 of 4</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 3 of 5</span></nav>
   <header class="case-head">
     <p class="wa-hero__eyebrow">3 · Requirements and prototyping</p>
     <h1 class="case-head__title">Prototyping a clinical platform to get early user feedback</h1>
@@ -901,7 +897,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
     <dl>
       <div><dt>Company</dt><dd>Beckman Coulter Life Sciences</dd></div>
       <div><dt>Years</dt><dd>2023–2026</dd></div>
-      <div><dt>Role</dt><dd>Global Product Owner</dd></div>
+      <div><dt>Role</dt><dd>Global Product Owner (Senior Manager)</dd></div>
       <div class="glance__wide"><dt>Outcome</dt><dd>One comprehensive interactive prototype gave customers, stakeholders and multiple development teams a shared vision of the system.</dd></div>
     </dl>
   </aside>
@@ -977,7 +973,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
     <marker id="cs3-requirements-chain-f" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#4A566E"/></marker>
   </defs>
 </svg>
-</div><figcaption>From working specification to official record</figcaption></figure>
+</div><figcaption>From working specification to official record<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <h2>Context and problem</h2>
 <p>Systems engineering owned the requirements process and the formal record. I was responsible for what went into that record: functional requirements that covered the workflow from specimen intake to reporting, plus the requirements every component shares but no single team owns, such as accessibility, internationalization and licensing.</p>
 <p>The system was also new to the world, so there was no current product to observe. Stakeholders and customers couldn't give meaningful input on a document describing something that didn't exist yet. The development teams had a related problem. Each team could build its component well, and the lab would still end up with separate products that looked and behaved differently.</p>
@@ -1040,7 +1036,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
     <marker id="cs3-architecture-g" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#5B83DD"/></marker>
   </defs>
 </svg>
-</div><figcaption>Solution architecture across laboratory, integration layer and cloud</figcaption></figure>
+</div><figcaption>Solution architecture across laboratory, integration layer and cloud<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <p><strong>I made the system tangible.</strong> I started with wireframes, moved to clickable mockups that stakeholders and customers could walk through, and finally built an interactive prototype of eleven connected modules, using AI coding assistance to write the code. Each step gave people something to react to instead of a document they had to imagine.</p>
 <figure class="plate"><div class="plate__in"><svg role="img" aria-label="Analysis screen mockup, annotated as a specification" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 470" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
   <rect width="880" height="470" fill="#ffffff"/>
@@ -1139,7 +1135,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   <text x="0" y="430" font-size="11" fill="#4A566E">Reading a requirements document, a sign-off flow looks complete. Clicking through one exposes the cases nobody wrote down.</text>
   <text x="0" y="456" font-size="10" fill="#717E98">Rebuilt from scratch. Product name, mock patient content and identifying detail removed; specimen identifiers redacted.</text>
 </svg>
-</div><figcaption>Analysis screen mockup, annotated as a specification</figcaption></figure>
+</div><figcaption>Analysis screen mockup, annotated as a specification<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <p><strong>I led the design work toward one shared design.</strong> I led a cross-site group of UX designers in the US and China without formal authority. I ran the group's meetings and aligned the plans with the designers' managers every week. We grounded a usability guide in the generative research and used it across every component, so design decisions were made once instead of being re-argued per component.</p>
 <h2>Findings</h2>
 <p>The biggest shift came with fidelity. Feedback on documents tended to stay at the level of clarifying questions. Once people could click through a workflow, they told us what they needed it to do.</p>
@@ -1157,7 +1153,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   <nav class="pager" aria-label="Case studies"><a href="#cs2" class="wa-card pager__link"><p class="wa-card__eyebrow">Previous</p><p class="wa-card__title">Building an agile SaaS roadmap in a waterfall organization</p></a><a href="#cs4" class="wa-card pager__link pager__next"><p class="wa-card__eyebrow">Next</p><p class="wa-card__title">Running an acquired SaaS business through a change of company priorities</p></a></nav>
 </section>
 <section class="view case" id="view-cs4" data-view="cs4" hidden>
-  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 4 of 4</span></nav>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 4 of 5</span></nav>
   <header class="case-head">
     <p class="wa-hero__eyebrow">4 · Business model</p>
     <h1 class="case-head__title">Running an acquired SaaS business through a change of company priorities</h1>
@@ -1230,9 +1226,9 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   </g>
   <text x="580" y="317" font-size="10" fill="#717E98">Not a clean upward trend: 2019 was higher than 2020.</text>
 </svg>
-</div><figcaption>Release cadence, 2019 to 2024</figcaption></figure>
+</div><figcaption>Release cadence, 2019 to 2024<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <p><strong>I led a redesign of the pricing model.</strong> Per-seat licensing limited adoption and encouraged account sharing. We defined three tiers built around the value each delivered to a different use case, and ran a hands-on simulation to confirm that the ordering and billing systems could support them. Turnover on the commercial side meant the model was never fully implemented.</p>
-<p><strong>I took a machine-learning capability from business case to launch.</strong> Automatic gating lets scientists train a model on their own data and apply it to new samples, instead of sorting cells by hand. I wrote the business case, owned the requirements, led the validation and defined how users review and override the results. For the launch I wrote the application note and whitepaper, took them through regulatory review, and presented the tutorial videos on <a href="https://www.beckman.com/flow-cytometry/software/cytobank-premium/learning-center/automatic-gating" target="_blank" rel="noopener">the Learning Center page</a> (<a href="https://web.archive.org/web/20260419085756/https://www.beckman.com/flow-cytometry/software/cytobank-premium/learning-center/automatic-gating" target="_blank" rel="noopener">archived copy</a>).</p>
+<p><strong>I took a machine-learning capability from business case to launch.</strong> Automatic gating lets scientists train a model on their own data and apply it to new samples, instead of sorting cells by hand. <a href="#cs5">Case study 5</a> covers it in full.</p>
 <p><strong>I built the missing customer-insight process.</strong> It covered each step from problem definition to validated acceptance criteria, and named the question to answer and the deliverable for each. The depth of research depended on the type of work, because a new feature needs much more than an improvement to an existing one. I explained the approach in a <a href="https://www.beckman.com/flow-cytometry/software/cytobank-premium/learning-center/customer-centric" target="_blank" rel="noopener">short public video</a> (<a href="https://web.archive.org/web/20260510204521/https://www.beckman.com/flow-cytometry/software/cytobank-premium/learning-center/customer-centric" target="_blank" rel="noopener">archived copy</a>).</p>
 <figure class="plate"><div class="plate__in"><svg role="img" aria-label="Customer questions built into the development process" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 820" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
   <defs>
@@ -1366,7 +1362,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
     <line x1="764" y1="684" x2="796" y2="684" marker-start="url(#cs4-insight-process-ar)" marker-end="url(#cs4-insight-process-ar)"/>
   </g>
 </svg>
-</div><figcaption>Customer questions built into the development process</figcaption></figure>
+</div><figcaption>Customer questions built into the development process<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <h2>Findings</h2>
 <p>I then scored five of my own releases on how well customer insight had informed them, and compared that with their adoption and commercial impact. The process worked by its own measure: releases built under it scored several times higher than those before.</p>
 <p>You'd expect better-informed releases to do better, but none of the five showed a lasting revenue impact, and the release with the highest research investment had the lowest adoption. With only five data points, this is a directional observation. It also comes from a period when the company's commercial attention was, rightly, on its core business. My conclusion was that adoption depended more on how quickly users got value than on the quality of the insight behind a feature.</p>
@@ -1420,7 +1416,7 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
   <text x="676" y="298" font-size="11" fill="#4A566E">attention had moved to the core</text>
   <text x="676" y="313" font-size="11" fill="#4A566E">business. Never a clean test.</text>
 </svg>
-</div><figcaption>Research investment against adoption, across five releases</figcaption></figure>
+</div><figcaption>Research investment against adoption, across five releases<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
 <h2>Recommendations</h2>
 <p>I recommended cutting the roadmap-level budget of the process I had just built by roughly sixty percent. The savings would go into cheaper ways to get the same insight, such as a standing user group, and into communicating findings across functions, which stakeholders had identified as the largest weakness. I also recommended moving the freed product-management time to pricing and go-to-market.</p>
 <h2>Outcome</h2>
@@ -1430,7 +1426,88 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
 <ul><li>Phase-gated customer-insight framework and scoring instrument</li><li>Process maps: stage-gate governance, and the hybrid that replaced it</li><li>Release cadence analysis, 2019–2024</li><li>Go-to-market playbook spanning planned releases</li></ul>
 <p><em>Interview transcripts, internal cost figures, absolute commercial data and internal program names are withheld.</em></p>
   </article>
-  <nav class="pager" aria-label="Case studies"><a href="#cs3" class="wa-card pager__link"><p class="wa-card__eyebrow">Previous</p><p class="wa-card__title">Prototyping a clinical platform to get early user feedback</p></a><a href="#home" class="wa-card pager__link pager__next"><p class="wa-card__eyebrow">Back to</p><p class="wa-card__title">All case studies</p></a></nav>
+  <nav class="pager" aria-label="Case studies"><a href="#cs3" class="wa-card pager__link"><p class="wa-card__eyebrow">Previous</p><p class="wa-card__title">Prototyping a clinical platform to get early user feedback</p></a><a href="#cs5" class="wa-card pager__link pager__next"><p class="wa-card__eyebrow">Next</p><p class="wa-card__title">Taking a machine-learning gating tool from business case to launch</p></a></nav>
+</section>
+<section class="view case" id="view-cs5" data-view="cs5" hidden>
+  <nav class="crumbs" aria-label="Breadcrumb"><a class="wa-btn wa-btn--text" href="#home">All case studies</a><span>Case study 5 of 5</span></nav>
+  <header class="case-head">
+    <p class="wa-hero__eyebrow">5 · AI product launch</p>
+    <h1 class="case-head__title">Taking a machine-learning gating tool from business case to launch</h1>
+    <p class="case-head__lead">In flow cytometry, scientists sort cells into populations by hand, a step called gating. It takes time, and the results depend on who does it. I led the product work on a tool that lets scientists train a model on their own gating and then apply it to new samples. I wrote the business case, owned the requirements and led the validation, and I covered both technical and commercial product management for the launch. The tool launched for research use only and won the company's Excellence in Innovation Award.</p>
+  </header>
+  <aside class="glance" aria-label="At a glance">
+    <dl>
+      <div><dt>Company</dt><dd>Beckman Coulter Life Sciences</dd></div>
+      <div><dt>Years</dt><dd>2020–2022</dd></div>
+      <div><dt>Role</dt><dd>Senior Technical Product Manager</dd></div>
+      <div class="glance__wide"><dt>Outcome</dt><dd>Automatic results didn't differ significantly from manual ones, and variability between operators went down. The tool won the company's Excellence in Innovation Award.</dd></div>
+    </dl>
+  </aside>
+  <article class="wa-prose">
+<h2>Context and problem</h2>
+<p>Two experienced scientists can gate the same sample and come up with different numbers. In a study with many samples and several operators, it's then hard to tell whether a difference comes from the samples or from the person who gated them.</p>
+<p>You might expect a pre-trained model to solve this. However, labs use different marker panels and define their populations differently, so the tool had to learn each lab's own way of gating. We also didn't have the data science capacity in our own team to build it.</p>
+<h2>Approach</h2>
+<p><strong>I wrote the business case.</strong> It got us research and data science support from Danaher Digital, a group within our parent company, and I worked with two data scientists and a frontend developer on the build.</p>
+<p><strong>I owned the requirements and the training data.</strong> The requirements covered how users train a model, how they apply it to new files, and how models are stored and shared. I also took part in designing the training setup, e.g. how files are divided into training, validation and test sets so that each set represents the variability in the data.</p>
+<p><strong>We left the decision to the user.</strong> Whether a model is good enough depends on the question the scientist is asking, so we didn't want to decide that for them. The tool shows how well the model performs, and users can give more weight to the populations that matter most to them. They can also review and override the results.</p>
+<p><strong>I led the validation.</strong> One operator trained a model on 24 replicates of a 19-color panel, and four operators applied it independently to the remaining 72. I compared the results with manual gating across 44 cell populations. I also defined the success criteria, ran the statistical analysis, and checked that the results were valid across sample types and instruments.</p>
+<figure class="plate"><div class="plate__in"><svg role="img" aria-label="How the validation study was designed" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="IBM Plex Sans, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="cs5-validation-design-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4A566E"/>
+    </marker>
+  </defs>
+  <rect width="880" height="300" fill="#ffffff"/>
+  <text x="0" y="20" font-size="15" font-weight="700" fill="#0E192D">One operator trains the model, four operators apply it</text>
+  <text x="0" y="42" font-size="13" fill="#4A566E">96 replicates of a 19-color panel, split into 24 for training and 72 for the comparison</text>
+
+  <g fill="#FAFBFD" stroke="#D2D9E6">
+    <rect x="1" y="70" width="250" height="130" rx="8"/>
+    <rect x="315" y="70" width="250" height="130" rx="8"/>
+    <rect x="629" y="70" width="250" height="130" rx="8"/>
+  </g>
+  <g stroke="#4A566E" stroke-width="1.6">
+    <line x1="255" y1="135" x2="311" y2="135" marker-end="url(#cs5-validation-design-ar)"/>
+    <line x1="569" y1="135" x2="625" y2="135" marker-end="url(#cs5-validation-design-ar)"/>
+  </g>
+  <g font-size="13" font-weight="600" fill="#1D5BD6">
+    <text x="18" y="96">1 · Train</text>
+    <text x="332" y="96">2 · Apply</text>
+    <text x="646" y="96">3 · Compare</text>
+  </g>
+  <g font-size="22" font-weight="700" fill="#0E192D">
+    <text x="18" y="130">24 replicates</text>
+    <text x="332" y="130">72 replicates</text>
+    <text x="646" y="130">44 populations</text>
+  </g>
+  <g font-size="13" fill="#4A566E">
+    <text x="18" y="156">One operator gates them by hand</text>
+    <text x="18" y="175">and trains the model</text>
+    <text x="332" y="156">Four operators apply the model</text>
+    <text x="332" y="175">independently</text>
+    <text x="646" y="156">Automatic results against</text>
+    <text x="646" y="175">manual gating</text>
+  </g>
+
+  <rect x="0" y="224" width="880" height="64" rx="8" fill="#DEE7FB"/>
+  <text x="18" y="251" font-size="14" font-weight="600" fill="#0E192D">No significant difference between automatic and manual results</text>
+  <text x="18" y="273" font-size="14" fill="#0E192D">Lower variability between operators, and for the same operator</text>
+</svg>
+</div><figcaption>How the validation study was designed<span class="plate__hint"> · Swipe sideways to see all of it</span></figcaption></figure>
+<p><strong>I prepared the launch.</strong> I ran beta testing with key opinion leaders and with customers who run clinical studies. I wrote the application note and the whitepaper, decided which performance claims the data could support, and took both documents through regulatory review. I also presented the tutorial videos on <a href="https://www.beckman.com/flow-cytometry/software/cytobank-premium/learning-center/automatic-gating" target="_blank" rel="noopener">the Learning Center page</a> (<a href="https://web.archive.org/web/20260419085756/https://www.beckman.com/flow-cytometry/software/cytobank-premium/learning-center/automatic-gating" target="_blank" rel="noopener">archived copy</a>).</p>
+<h2>Findings</h2>
+<p>Automatic and manual results didn't differ significantly across the 44 populations, and variability went down, both between operators and for the same operator.</p>
+<p>While the tool saves manual work later, it asks for a lot of it up front, because users have to gate enough files by hand to train a model first. For someone who runs the same panel on many samples, that effort pays off. For a single small experiment, manual gating is probably still the better choice. We therefore expected the tool to be most valuable to customers running clinical studies.</p>
+<h2>Limits</h2>
+<p>The tool is for research use only, so our claims covered what the validation had shown and nothing about diagnosis or patient outcomes. The model also doesn't keep learning once it's trained. If a user corrects a result, that correction doesn't change the model.</p>
+<h2>Outcome</h2>
+<p>The tool launched in September 2022 with version 10.0 of the Cytobank platform. Since then, independent labs have published work that used it. Héma-Québec <a href="https://doi.org/10.1093/stcltm/szad047.022" target="_blank" rel="noopener">tested it on cord blood samples</a> and compared it with manual gating by two operators, and the Munich Leukemia Laboratory <a href="https://doi.org/10.1182/blood-2025-6122" target="_blank" rel="noopener">used it to label cells</a> for their own lymphoma classification model. I wasn't involved in either study.</p>
+<h2>Artifacts</h2>
+<ul><li>Business case and product requirements</li><li>Validation study, presented as a poster at ESCCA 2022</li><li>Application note, whitepaper and tutorial videos</li></ul>
+<p><em>Internal cost figures, commercial data and usage data are withheld.</em></p>
+  </article>
+  <nav class="pager" aria-label="Case studies"><a href="#cs4" class="wa-card pager__link"><p class="wa-card__eyebrow">Previous</p><p class="wa-card__title">Running an acquired SaaS business through a change of company priorities</p></a><a href="#home" class="wa-card pager__link pager__next"><p class="wa-card__eyebrow">Back to</p><p class="wa-card__title">All case studies</p></a></nav>
 </section>
   </main>
 
@@ -1441,8 +1518,8 @@ a.wa-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px
       <p class="wa-footer__brand">Nicole Weit, PhD, MBA</p>
       <p class="wa-footer__line">Product leader in life science and healthcare software</p>
     </div>
-    <div class="wa-footer__col"><h4>Case studies</h4><ul><li><a href="#cs1">Discovery</a></li><li><a href="#cs2">Solution definition</a></li><li><a href="#cs3">Requirements and prototyping</a></li><li><a href="#cs4">Business model</a></li></ul></div>
-    <div class="wa-footer__col"><h4>Contact</h4><ul><li><a href="#contact">contact@nicoleweit.com</a></li></ul></div>
+    <div class="wa-footer__col"><h4>Case studies</h4><ul><li><a href="#cs1">Discovery</a></li><li><a href="#cs2">Solution definition</a></li><li><a href="#cs3">Requirements and prototyping</a></li><li><a href="#cs4">Business model</a></li><li><a href="#cs5">AI product launch</a></li></ul></div>
+    <div class="wa-footer__col"><h4>Contact</h4><ul><li><a href="mailto:contact@nicoleweit.com">contact@nicoleweit.com</a></li><li><a href="https://www.linkedin.com/in/nicole-weit" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
   </div>
   <p class="wa-footer__small">© 2026 Nicole Weit. All diagrams redrawn for this portfolio.</p>
 </footer>
